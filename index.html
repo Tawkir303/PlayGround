@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="theme-color" content="#09090d">
+  <title>SHADOWNINJA — The Last of Kurogane</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="game-shell" aria-label="Shadowninja game">
+    <canvas id="game" width="960" height="540" aria-label="Game play area"></canvas>
+    <div class="scanlines" aria-hidden="true"></div>
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">影</span><span>SHADOW<span class="red">NINJA</span></span></div>
+      <div id="chapter-label">CHAPTER I <i>/</i> THE FORGOTTEN VILLAGE</div>
+      <button id="pause-button" class="icon-button" aria-label="Pause">Ⅱ</button>
+    </header>
+    <section id="title-screen" class="screen">
+      <div class="title-copy"><p class="eyebrow">A KUROGANE CHRONICLE</p><h1>SHADOW<span>NINJA</span></h1><p class="subtitle">THE LAST OF KUROGANE</p>
+        <p class="intro">When the moon turned red, the clan went silent.<br>One blade remembers.</p>
+        <button id="play-button" class="primary-button">BEGIN THE DESCENT <b>↗</b></button>
+        <button id="continue-button" class="text-button">CONTINUE JOURNEY</button>
+      </div>
+      <div class="title-foot"><span>一 — THE ECLIPSE AWAKENS</span><span>PRESS ENTER TO BEGIN</span></div>
+    </section>
+    <section id="story-screen" class="screen hidden">
+      <div class="story-card"><p class="eyebrow">KUROGANE · 13 YEARS AGO</p><h2 id="story-title">THE NIGHT OF ASH</h2><p id="story-text">The Eclipse came beneath a blood moon. By dawn, Akuma was the last blade of his clan.</p><button id="story-next" class="primary-button">CONTINUE <b>→</b></button></div>
+    </section>
+    <section id="pause-screen" class="screen hidden"><div class="panel"><p class="eyebrow">BREATH BEFORE THE BLADE</p><h2>PAUSED</h2><button id="resume-button" class="primary-button">RETURN TO BATTLE</button><button id="upgrade-button" class="secondary-button">SPEND SHARDS <span id="shard-count">0</span></button><button id="quit-button" class="text-button">RETURN TO TITLE</button></div></section>
+    <section id="upgrade-screen" class="screen hidden"><div class="panel upgrade-panel"><p class="eyebrow">THE SHRINE OF EMBERS</p><h2>HONOR THE FALLEN</h2><p class="muted">Spend collected shards to strengthen Akuma.</p><div class="upgrade-row"><span><b>VITALITY</b><small>Increase maximum health</small></span><button data-upgrade="health">UPGRADE <i>◆ <em>3</em></i></button></div><div class="upgrade-row"><span><b>EDGE</b><small>Increase katana damage</small></span><button data-upgrade="attack">UPGRADE <i>◆ <em>3</em></i></button></div><div class="upgrade-row"><span><b>SHADOW</b><small>Reduce ability cooldowns</small></span><button data-upgrade="shadow">UPGRADE <i>◆ <em>4</em></i></button></div><button id="upgrade-done" class="text-button">BACK TO PAUSE</button></div></section>
+    <section id="end-screen" class="screen hidden"><div class="panel"><p class="eyebrow">THE MOON SETS ON KUROGANE</p><h2 id="end-title">A SHADOW'S END</h2><p id="end-text" class="muted">The village remembers.</p><button id="next-button" class="primary-button">NEXT CHAPTER <b>→</b></button></div></section>
+    <div id="hud" class="hud hidden">
+      <div class="vitals"><div class="nameplate"><span>AKUMA</span><small id="level-label">RONIN · LV 01</small></div><div class="bar-wrap"><div class="bar health"><i id="health-fill"></i></div><div class="bar stamina"><i id="stamina-fill"></i></div><div class="xp-track"><i id="xp-fill"></i></div></div></div>
+      <div class="objective"><span class="objective-dot"></span><span id="objective-text">CLEAR THE VILLAGE</span></div>
+      <div class="relic"><span>◆</span><b id="shards-hud">00</b></div>
+      <div id="boss-hud" class="boss-hud hidden"><div class="boss-name"><span id="boss-name">THE FORGOTTEN SAMURAI</span><small id="boss-phase">PHASE I · HONOR</small></div><div class="boss-bar"><i id="boss-fill"></i></div></div>
+      <div class="ability-row"><div class="ability"><kbd>Q</kbd><span>SHADOW DASH</span><i id="dash-cooldown"></i></div><div class="ability"><kbd>E</kbd><span>PHANTOM BURST</span><i id="burst-cooldown"></i></div><div class="ability"><kbd>R</kbd><span>PHANTOM GUARD</span><i id="guard-cooldown"></i></div><div class="ability awakening"><kbd>F</kbd><span>AWAKENING</span><i id="awake-fill"></i></div></div>
+    </div>
+    <div id="controls" class="controls hidden" aria-label="Touch controls">
+      <div class="move-pad"><button data-key="left" aria-label="Move left">‹</button><button data-key="right" aria-label="Move right">›</button></div>
+      <div class="action-pad"><button data-action="block" class="block">GUARD</button><button data-action="dash" class="dash">DASH</button><button data-action="attack" class="attack">SLASH</button><button data-action="heavy" class="heavy">HEAVY</button><button data-action="jump" class="jump">JUMP</button></div>
+      <div class="skill-pad"><button data-action="burst">BURST</button><button data-action="guard">WARD</button><button data-action="awaken">AWAKEN</button></div>
+    </div>
+    <div id="toast" class="toast"></div>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
